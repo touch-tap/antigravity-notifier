@@ -19,9 +19,9 @@ ccn). The hook layer is written against what agy 1.5.18 was measured to do (`tes
 holds its payloads).
 
 From codex-notifier and ccn it carries: 17 languages (`locales/`), desktop notifications before
-any phone is paired (local mode), `upgrade`, holding only when presence can be detected, atomic
-config writes and install-source tracking. Purchases are made in the phone apps; nothing is sold
-from the terminal.
+any phone is paired (local mode), `upgrade`, web licences (`unlock`, `activate`, `deactivate`,
+`licence`, since 0.1.2), holding only when presence can be detected, atomic config writes and
+install-source tracking.
 
 ### Where things stand
 
@@ -32,7 +32,7 @@ Every address and identity the binary uses is in `src/brand.rs`.
 - **API host.** The default server is `https://api.antigravitynotifier.com`, the shared Worker
   under this product's domain (mainland China can't reach `*.workers.dev`). A config that saved
   the workers.dev address reads as the default.
-- **Website.** `antigravitynotifier.com` is live, including `/cli`, `/get`,
+- **Website.** `antigravitynotifier.com` is live, including `/cli`, `/licence`, `/get`,
   `install.sh` and `install.ps1` (byte-for-byte the copies in `install/`).
 - **Releases.** This repository's GitHub releases are what the install scripts and `upgrade`
   download. The Homebrew formula (`touch-tap/tap`), the Scoop manifest (`touch-tap/scoop-bucket`)
@@ -174,6 +174,7 @@ antigravity-notifier config set KEY VAL  e.g. hold_ceiling_seconds 300, quiet_ho
 antigravity-notifier sync                pull settings from the server now
 antigravity-notifier setup               reinstall the hooks (after moving the binary)
 antigravity-notifier upgrade [--check]   update to the latest release (also checked once a day in the background)
+antigravity-notifier unlock [--lifetime] buy a web licence for this computer; activate/deactivate/licence manage it
 antigravity-notifier uninstall           remove hooks, pairings, credentials and local state
 antigravity-notifier forget [--yes]      erase this computer and its pairings from the server, then uninstall
 ```
@@ -208,7 +209,8 @@ after 20 answers from the phone, a desktop notification asks for an app-store ra
 `antigravity-notifier pair` and the other commands people type send a few anonymous events (pairing
 started, paired or failed with a short reason; how and from where it was installed; the OS and
 processor; `agent: antigravity`). The background updater sends `cli_updated` or `cli_update_failed`, and
-the one hook that sends anything is SessionStart, when it shows the ccn suggestion or rating request (`cli_cross_promo_shown`, `cli_rate_prompt_shown`, sent by a detached process so nothing waits). Nothing about your sessions, prompts or computer name is included. Set
+the one hook that sends anything is SessionStart, when it shows a licence nudge (at most once a
+day) or the ccn suggestion or rating request (`cli_cross_promo_shown`, `cli_rate_prompt_shown`, sent by a detached process so nothing waits). Nothing about your sessions, prompts or computer name is included. Set
 `ANTIGRAVITY_NOTIFIER_NO_ANALYTICS=1` or `DO_NOT_TRACK=1` to turn them off.
 
 ## Development

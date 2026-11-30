@@ -292,9 +292,10 @@ fn paired_system_message(phone: &str) -> String {
     t!("hook.paired_message", phone = phone).into_owned()
 }
 
-/// The server writes the nudge for Claude Code Notifier's `ccn` (Nov 2026: CliCopy is not yet
-/// per app), so its command and any mention of Claude are put in Antigravity's words here.
-/// TODO: drop once the server writes antigravity_cli copy itself.
+/// A server from before per-app copy wrote the nudge for Claude Code Notifier's `ccn`, so its
+/// command and any mention of Claude are put in Antigravity's words here. The current server
+/// already writes Antigravity's own words and command (brandCopy, nudgeCommand), which this
+/// leaves as they are.
 fn antigravity_wording(mut message: api::NudgeMessage) -> api::NudgeMessage {
     let fix = |text: &str| {
         // The product name first: "Claude Code Notifier" is "Antigravity Notifier"

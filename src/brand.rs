@@ -19,13 +19,12 @@ pub const APP_HEADER: &str = "antigravity";
 pub const WEBSITE: &str = "antigravitynotifier.com";
 
 /// Whether licences sold on the website (outside the app stores) are offered for this brand.
-/// Off: Antigravity Notifier launched with the phone apps' own purchases only, and the server
-/// answers its checkout with 503. While it is off, `unlock`, `activate`, `deactivate` and `licence`
-/// are left out of `--help`, nothing prints or nudges about them (after pairing, in `status` and
-/// `doctor`, at SessionStart, in `forget` and `uninstall`), and the README must not mention them
-/// (a test in main.rs holds all three to it). The commands themselves are still there, so turning
-/// this on is the whole change, with the README's command list.
-pub const WEB_LICENCES: bool = false;
+/// On since 0.1.2 (30 Nov 2026), when the server started selling Antigravity licences through
+/// Lemon Squeezy, as it does for Notifier for Codex. Antigravity Notifier launched with it off:
+/// `unlock`, `activate`, `deactivate` and `licence` were left out of `--help` and nothing printed
+/// or nudged about them (after pairing, in `status` and `doctor`, at SessionStart, in `forget` and
+/// `uninstall`). A test in main.rs holds `--help` and the README to this switch.
+pub const WEB_LICENCES: bool = true;
 
 /// Where a licence is managed or erased: `<WEBSITE>/licence`
 pub fn licence_page() -> String {
