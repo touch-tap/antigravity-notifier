@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.2
+
+- **Web licences.** Antigravity Notifier can now be unlocked from the terminal, outside the app
+  stores: `antigravity-notifier unlock` buys a licence for this computer in the browser (annual,
+  or `--lifetime`), and every phone paired with it is unlocked. `activate KEY` uses a key on
+  another computer (up to 3 per licence), `deactivate` frees this computer's slot, and `licence`
+  shows the licence and the computers using it. The install script takes `--licence KEY`
+  (`curl -fsSL https://antigravitynotifier.com/install.sh | sh -s -- --licence KEY`); on Windows,
+  run `antigravity-notifier activate KEY` after the install. Licences are managed and erased at
+  antigravitynotifier.com/licence.
+- The commands are listed in `--help` again, and the price is shown after pairing, in `status`
+  and `doctor`, and as an occasional reminder at session start while no phone is subscribed.
+  `forget` says where to erase a licence, and `uninstall` frees this computer's slot.
+
 ## 0.1.1
 
 - **Windows: a tool call allowed at the keyboard could hang for up to 15 minutes.** On a paired
