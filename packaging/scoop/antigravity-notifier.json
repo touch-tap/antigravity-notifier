@@ -1,5 +1,5 @@
 {
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Antigravity Notifier in the terminal: phone notifications and approvals for Google Antigravity",
     "homepage": "https://antigravitynotifier.com/cli",
     "license": {
@@ -11,12 +11,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/touch-tap/antigravity-notifier/releases/download/v0.1.1/antigravity-notifier-x86_64-pc-windows-msvc.zip",
-            "hash": "ec2d403ce0150b5c0ac6acb3ca356294366dc595ff6cf8924d7c77b4ae772295"
+            "url": "https://github.com/touch-tap/antigravity-notifier/releases/download/v0.1.2/antigravity-notifier-x86_64-pc-windows-msvc.zip",
+            "hash": "9ae4d38d8f907591e1b8ad212408eedbfe1721b4c9ac76b7fc08f3203f4a1b0d"
         },
         "arm64": {
-            "url": "https://github.com/touch-tap/antigravity-notifier/releases/download/v0.1.1/antigravity-notifier-aarch64-pc-windows-msvc.zip",
-            "hash": "228d6110326988e114a4e99ae10cc73cedcf034962da325eab812a7ce7217027"
+            "url": "https://github.com/touch-tap/antigravity-notifier/releases/download/v0.1.2/antigravity-notifier-aarch64-pc-windows-msvc.zip",
+            "hash": "3e477f66c957c0da4422d5e1ab2fc38fef18ec0de920f8c6d773389fd75afb1a"
         }
     },
     "bin": "antigravity-notifier.exe",
